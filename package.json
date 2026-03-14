@@ -1,0 +1,12 @@
+{
+  "name": "xy-upstream-gateway-proxy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node gateway.mjs"
+  },
+  "dependencies": {
+    "proxy-agent": "^6.5.0"
+  }
+}

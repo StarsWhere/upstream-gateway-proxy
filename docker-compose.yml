@@ -1,0 +1,15 @@
+services:
+  upstream-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: xy-upstream-gateway
+    restart: unless-stopped
+    ports:
+      - "${GATEWAY_PORT:-9000}:9000"
+    environment:
+      PORT: "9000"
+      PROXY_PREFIX: "${PROXY_PREFIX:-/request}"
+      ALLOW_TARGETS: "${ALLOW_TARGETS:-sit.edu.cn,*.sit.edu.cn}"
+      FORWARD_PROXY_URL: "${FORWARD_PROXY_URL:-}"
+      SECURE: "${SECURE:-false}"
